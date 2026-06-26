@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hemant — Data Scientist · ML · BI (Berlin)</title>
+<meta name="description" content="M.Sc. Data Science (Berlin), ex-Siemens. Projects across machine learning, business intelligence, generative AI and data analytics." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#e8dcbc; --alt:#f5f7fa; --card:#ffffff;
+    --text:#15192100; /* placeholder, overridden below */
+    --text:#161a23; --muted:#535b6d; --faint:#8b93a3;
+    --line:#e6e8ee; --line-2:#dfe3ea;
+    --accent:#2563eb; --accent-2:#0ea5e9; --accent-soft:#eef3fe;
+    --ok:#16a34a; --ok-soft:#e9f7ee;
+    --grad:linear-gradient(120deg,#2563eb,#0ea5e9);
+    --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
+    --shadow-lg:0 12px 30px rgba(16,24,40,.10);
+    --radius:14px; --maxw:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Plus Jakarta Sans','Inter',sans-serif;letter-spacing:-.02em;line-height:1.18;color:#10131b}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:100}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .25s,box-shadow .25s}
+  nav.scrolled{border-color:var(--line);box-shadow:var(--shadow)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{font-family:'Plus Jakarta Sans';font-weight:800;font-size:19px;display:flex;align-items:center;gap:9px;color:#10131b}
+  .logo .dotlogo{width:10px;height:10px;border-radius:50%;background:var(--grad)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{color:var(--muted);font-size:15px;font-weight:500;transition:color .2s;position:relative}
+  .nav-links a:hover,.nav-links a.active{color:var(--accent)}
+  .nav-links a.active::after{content:"";position:absolute;left:0;right:0;bottom:-22px;height:2px;background:var(--accent)}
+  .nav-cta{padding:9px 18px;border-radius:9px;background:var(--accent);color:#fff;font-weight:600;font-size:14.5px;transition:background .2s}
+  .nav-cta:hover{background:#1d4fd7}
+  @media(max-width:860px){.nav-links{display:none}}
+
+  /* hero */
+  header{padding:70px 0 56px}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:54px;align-items:center}
+  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px}.hero-photo-wrap{order:-1;justify-self:start}}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;color:var(--accent);font-weight:600;border:1px solid var(--line-2);background:var(--accent-soft);padding:7px 15px;border-radius:999px;margin-bottom:22px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.16);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(34,197,94,.16)}50%{box-shadow:0 0 0 7px rgba(34,197,94,.04)}}
+  header h1{font-size:clamp(38px,5.6vw,58px);font-weight:800}
+  .role{font-size:clamp(18px,2.4vw,23px);font-weight:600;margin-top:14px;min-height:1.4em;color:#2a3040}
+  .role .rot{color:var(--accent)}
+  .sub{font-size:18px;color:var(--muted);max-width:560px;margin-top:18px;line-height:1.75}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:11px;font-weight:600;font-size:15px;transition:transform .15s,box-shadow .25s,background .2s,border-color .2s;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.22)}
+  .btn-primary:hover{background:#1d4fd7;transform:translateY(-2px);box-shadow:0 10px 22px rgba(37,99,235,.28)}
+  .btn-ghost{border-color:var(--line-2);color:#2a3040;background:#fff}
+  .btn-ghost:hover{border-color:#c3cad8;background:var(--alt);transform:translateY(-2px)}
+
+  .hero-photo-wrap{position:relative;justify-self:center}
+  .hero-photo,.photo-fallback{position:relative;width:300px;height:300px;border-radius:50%;object-fit:cover;object-position:50% 25%;border:5px solid #fff;box-shadow:var(--shadow-lg),0 0 0 1px var(--line);background:#eef1f6}
+  .photo-fallback{display:flex;align-items:center;justify-content:center;font-family:'Plus Jakarta Sans';font-weight:800;font-size:90px;color:#fff;background:var(--grad)}
+  @media(max-width:860px){.hero-photo,.photo-fallback{width:220px;height:220px;font-size:64px}}
+
+  /* process strip */
+  .strip{margin-top:42px;border:1px solid var(--line);background:#fff;border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+  .strip-cap{font-size:13px;color:var(--faint);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
+  .rail{display:flex;align-items:flex-start;gap:0}
+  .step{flex:1 1 0;min-width:90px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;cursor:pointer;padding:2px}
+  .node{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--alt);border:1px solid var(--line-2);transition:.25s;position:relative;z-index:2}
+  .step:hover .node{border-color:var(--accent);transform:translateY(-2px)}
+  .step.active .node{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .step .s-k{font-size:11px;color:var(--faint);margin-top:9px;font-weight:600}
+  .step .s-l{font-size:13.5px;color:#2a3040;font-weight:600;margin-top:1px}
+  .step.active .s-l{color:var(--accent)}
+  .seg{position:absolute;top:21px;left:50%;width:100%;height:2px;background:var(--line-2);z-index:1}
+  .step:last-child .seg{display:none}
+  @media(max-width:680px){.rail{overflow-x:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}.step{min-width:84px}}
+
+  .stats{display:flex;gap:32px;margin-top:34px;flex-wrap:wrap}
+  .stat .n{font-family:'Plus Jakarta Sans';font-size:30px;font-weight:800;color:#10131b}
+  .stat .l{font-size:13px;color:var(--faint);margin-top:2px}
+
+  /* sections */
+  section{padding:72px 0;scroll-margin-top:80px}
+  section.alt{background:var(--alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{margin-bottom:16px}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);font-weight:800;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  .sec-n{font-size:14px;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:8px;font-weight:700;border:1px solid var(--line-2)}
+  .lead{color:var(--muted);font-size:18px;max-width:720px;margin-bottom:32px;line-height:1.78}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+  .tab{padding:9px 16px;border-radius:999px;border:1px solid var(--line-2);background:#fff;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;transition:.18s}
+  .tab:hover{color:#10131b;border-color:#c3cad8}
+  .tab.on{background:var(--accent);color:#fff;border-color:transparent}
+
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:820px){.proj-grid{grid-template-columns:1fr}}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+    transition:transform .2s,box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--line-2)}
+  .card.hide{display:none}
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .card-icon{font-size:30px}
+  .badge{font-size:11px;font-weight:700;padding:4px 11px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+  .badge.live{background:var(--ok-soft);color:var(--ok);border:1px solid #bfe6cb}
+  .badge.flag{background:var(--accent-soft);color:var(--accent);border:1px solid #cdddfb}
+  .card h3{font-size:21px;margin-bottom:8px}
+  .card .one{color:var(--muted);font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .tag{font-size:12px;color:#34507e;background:var(--accent-soft);border:1px solid #d8e3fb;padding:4px 10px;border-radius:7px;font-weight:500}
+  .card-actions{display:flex;align-items:center;gap:16px;margin-top:18px}
+  .how-btn{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:#10131b;background:none;border:none;cursor:pointer}
+  .how-btn .chev{transition:transform .3s;color:var(--accent)}
+  .how-btn.open .chev{transform:rotate(90deg)}
+  .card-actions a{font-size:14px;font-weight:600;color:var(--accent)}
+  .how{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .how-in{padding-top:18px;margin-top:18px;border-top:1px solid var(--line)}
+  .how-in h4{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin:14px 0 8px}
+  .how-in h4:first-child{margin-top:0}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:9px}
+  .steps li{display:flex;gap:11px;font-size:14.5px;color:#39404f}
+  .steps .si{flex-shrink:0;width:22px;height:22px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center;border:1px solid #d8e3fb}
+  .metrics{display:flex;flex-wrap:wrap;gap:10px}
+  .metric{background:var(--alt);border:1px solid var(--line);border-radius:10px;padding:9px 13px}
+  .metric b{display:block;font-family:'Plus Jakarta Sans';font-size:18px;color:#10131b}
+  .metric span{font-size:11.5px;color:var(--faint)}
+
+  .skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.skill-grid{grid-template-columns:1fr}}
+  .skill-cat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+  .skill-cat:hover{transform:translateY(-3px);border-color:var(--line-2)}
+  .skill-cat h3{font-size:15px;margin-bottom:14px;color:var(--accent)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{font-size:13.5px;padding:7px 13px;border-radius:8px;background:var(--alt);border:1px solid var(--line);color:#39404f;transition:.2s}
+  .chip:hover{color:#10131b;border-color:var(--accent);transform:translateY(-2px)}
+
+  .timeline{position:relative;padding-left:30px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--line-2))}
+  .tl-item{position:relative;margin-bottom:30px}
+  .tl-item::before{content:"";position:absolute;left:-30px;top:5px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .tl-item h3{font-size:19px}
+  .tl-meta{color:var(--accent);font-size:14px;font-weight:600;margin:3px 0 9px}
+  .tl-item p,.tl-item li{color:var(--muted);font-size:15.5px}
+  .tl-item ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+  .tl-item li{position:relative;padding-left:18px}
+  .tl-item li::before{content:"▹";position:absolute;left:0;color:var(--accent)}
+
+  .contact{text-align:center;padding:90px 0}
+  .contact h2{font-size:clamp(28px,4.6vw,44px);font-weight:800;margin-bottom:16px}
+  .contact p{color:var(--muted);font-size:18px;max-width:520px;margin:0 auto 32px}
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--faint);font-size:14px;background:var(--alt)}
+  .foot-links{display:flex;gap:22px;justify-content:center;margin-bottom:12px}
+  .foot-links a{color:var(--muted);transition:color .2s}
+  .foot-links a:hover{color:var(--accent)}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{transition:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav"><div class="wrap nav-in">
+  <a href="#top" class="logo"><span class="dotlogo"></span>Hemant</a>
+  <div class="nav-links">
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="nav-cta">Let's talk</a>
+</div></nav>
+
+<div id="top"></div>
+<header><div class="wrap hero">
+  <div>
+    <div class="eyebrow reveal"><span class="dot"></span> Open to Data Science · ML · BI roles — Berlin</div>
+    <h1 class="reveal">Hi, I'm Hemant.<br><span class="grad-text">I turn data into decisions.</span></h1>
+    <div class="role reveal">I build <span class="rot">machine-learning systems</span></div>
+    <p class="sub reveal">M.Sc. Data Science at BHT Berlin and former Siemens software engineer. I build end-to-end machine learning, BI and data products — many on real Berlin &amp; Germany open data.</p>
+    <div class="cta-row reveal">
+      <a href="#projects" class="btn btn-primary">View my work →</a>
+      <a href="Main-CV.pdf" target="_blank" class="btn btn-ghost">↓ Download CV</a>
+      <a href="https://github.com/Hemantss578" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n grad-text" data-count="6">0</div><div class="l">Projects</div></div>
+      <div class="stat"><div class="n grad-text" data-count="1.5" data-suffix="+ yrs">0</div><div class="l">Eng. at Siemens</div></div>
+      <div class="stat"><div class="n grad-text" data-count="9.52" data-suffix="/10">0</div><div class="l">B.E. grade</div></div>
+    </div>
+  </div>
+  <div class="hero-photo-wrap reveal">
+    <img class="hero-photo" src="photo.jpg" alt="Hemant" data-try="0"
+      onerror="var s=['photo.jpeg','photo.png'];var i=+this.dataset.try;if(i<s.length){this.dataset.try=i+1;this.src=s[i];}else{this.style.display='none';this.nextElementSibling.style.display='flex';}" />
+    <div class="photo-fallback" style="display:none">H</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="strip reveal">
+    <div class="strip-cap">How I work — from raw data to a shipped product</div>
+    <div class="rail" id="rail">
+      <div class="step" data-go="about"><div class="seg"></div><div class="node">📥</div><div class="s-k">Step 1</div><div class="s-l">Collect</div></div>
+      <div class="step" data-go="skills"><div class="seg"></div><div class="node">🧹</div><div class="s-k">Step 2</div><div class="s-l">Prepare</div></div>
+      <div class="step" data-go="projects"><div class="seg"></div><div class="node">🤖</div><div class="s-k">Step 3</div><div class="s-l">Model</div></div>
+      <div class="step" data-go="projects"><div class="seg"></div><div class="node">📊</div><div class="s-k">Step 4</div><div class="s-l">Analyze</div></div>
+      <div class="step" data-go="projects"><div class="node">🚀</div><div class="s-k">Step 5</div><div class="s-l">Deploy</div></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head reveal"><h2><span class="sec-n">01</span> About</h2></div>
+  <p class="lead reveal">I'm a Data Science master's student in Berlin with 1.5+ years of software engineering at Siemens. I work end-to-end — cleaning data, training and evaluating models, and shipping them as real, interactive products and dashboards. My engineering background means I can take a project from raw data all the way to a deployed app. I'm currently seeking working-student, internship and entry-level roles in <strong>data science, machine learning, BI and analytics</strong>.</p>
+</div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+  <div class="sec-head reveal"><h2><span class="sec-n">02</span> Skills &amp; tools</h2></div>
+  <p class="lead reveal">From raw data to a deployed product — modelling, BI, and the full-stack engineering to ship it.</p>
+  <div class="skill-grid">
+    <div class="skill-cat reveal"><h3>Machine Learning</h3><div class="chips"><span class="chip">PyTorch</span><span class="chip">Scikit-learn</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">MLflow</span><span class="chip">LLMs / RAG</span><span class="chip">OpenAI · Gemini</span><span class="chip">Time-series</span></div></div>
+    <div class="skill-cat reveal"><h3>Data &amp; BI</h3><div class="chips"><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Power BI</span><span class="chip">Plotly</span><span class="chip">GeoPandas</span><span class="chip">Streamlit</span><span class="chip">deck.gl</span><span class="chip">EDA</span></div></div>
+    <div class="skill-cat reveal"><h3>Full-Stack</h3><div class="chips"><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">TypeScript</span><span class="chip">FastAPI</span><span class="chip">Node.js</span><span class="chip">REST APIs</span><span class="chip">Tailwind</span></div></div>
+    <div class="skill-cat reveal"><h3>Engineering</h3><div class="chips"><span class="chip">Python</span><span class="chip">Git · GitHub</span><span class="chip">CI/CD</span><span class="chip">Docker</span><span class="chip">pytest</span><span class="chip">Linux</span></div></div>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <div class="sec-head reveal"><h2><span class="sec-n">03</span> Experience &amp; education</h2></div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <h3>M.Sc. Data Science — Berliner Hochschule für Technik (BHT)</h3>
+      <div class="tl-meta">Oct 2024 – Present · Berlin, Germany</div>
+      <p>Graduate study spanning the full data-science stack — statistics &amp; machine learning, data engineering, and applied AI.</p>
+      <ul>
+        <li>Core coursework in machine learning, deep learning, data mining and large-scale data processing.</li>
+        <li>Hands-on with PyTorch, scikit-learn, geospatial analysis and modern data pipelines.</li>
+        <li>Applying coursework to real Berlin &amp; Germany open-data projects (transit, energy, climate) — see Projects below.</li>
+      </ul>
+    </div>
+    <div class="tl-item reveal">
+      <h3>Software Developer — Siemens</h3>
+      <div class="tl-meta">Jan 2023 – Sep 2024 · Bangalore, India · 1.5+ years</div>
+      <p>Built and maintained full-stack software connecting industrial systems to cloud platforms in a fast-paced, cross-functional engineering team.</p>
+      <ul>
+        <li>Developed backend services and <strong>REST API integrations</strong> enabling communication between distributed industrial systems and cloud applications.</li>
+        <li>Designed user-focused features that improved usability and day-to-day operational efficiency.</li>
+        <li>Worked with structured-data processing workflows and database-driven applications.</li>
+        <li>Investigated bugs, performed <strong>root-cause analysis</strong> and shipped reliable fixes for production systems.</li>
+        <li>Automated workflows and contributed to testing, monitoring, documentation and continuous improvement.</li>
+        <li>Collaborated using <strong>Git-based, agile</strong> practices with product and engineering teams.</li>
+      </ul>
+    </div>
+    <div class="tl-item reveal">
+      <h3>B.E. Computer Science &amp; Engineering — Chitkara University</h3>
+      <div class="tl-meta">Aug 2019 – Jun 2023 · India · Final grade 9.52 / 10</div>
+      <p>Strong computer-science foundation with top-of-class academic performance.</p>
+      <ul>
+        <li>Coursework across data structures &amp; algorithms, databases, operating systems and software engineering.</li>
+        <li>Built the programming and problem-solving base (Python, SQL, OOP) that underpins my data-science work today.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="projects" class="alt"><div class="wrap">
+  <div class="sec-head reveal"><h2><span class="sec-n">04</span> Projects</h2></div>
+  <p class="lead reveal">Six end-to-end projects across ML, BI, generative AI and analytics. Click <strong>"How it works"</strong> on any card for the approach, tech and results.</p>
+  <div class="tabs reveal">
+    <button class="tab on" data-f="all">All</button>
+    <button class="tab" data-f="ml">ML</button>
+    <button class="tab" data-f="bi">BI</button>
+    <button class="tab" data-f="genai">Gen AI</button>
+    <button class="tab" data-f="analytics">Analytics</button>
+  </div>
+  <div class="proj-grid">
+
+    <article class="card tilt reveal" data-cat="bi ml analytics">
+      <div class="card-top"><span class="card-icon">🚇</span><span class="badge flag">Flagship</span></div>
+      <h3>Berlin Mobility Intelligence</h3>
+      <p class="one">Interactive transit analytics + BI platform on Berlin's real U/S-Bahn network: live delays, ML delay prediction, and new-station recommendations.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">React</span><span class="tag">deck.gl</span><span class="tag">Power BI</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578/-Berlin-Mobility-Intelligence" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>The idea</h4><p class="one">Turn Berlin's open transit data into operator decision-support: performance now, who's under-served, and where to build next.</p>
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Python pipeline pulls the real U1–U9 + S-Bahn network (VBB API) with live departures &amp; delays.</li>
+          <li><span class="si">2</span> A weather-aware ML model predicts delays; validated against live actuals.</li>
+          <li><span class="si">3</span> Spatial analysis flags "transit deserts"; a site-selection model recommends new stations.</li>
+          <li><span class="si">4</span> Served via a React + deck.gl 3D map and a BI dashboard + Power BI export.</li>
+        </ol>
+        <h4>Results</h4>
+        <div class="metrics"><div class="metric"><b>R² 0.92</b><span>delay model</span></div><div class="metric"><b>25</b><span>lines, 200+ stations</span></div><div class="metric"><b>Live</b><span>real-time data</span></div></div>
+      </div></div>
+    </article>
+
+    <article class="card tilt reveal" data-cat="ml">
+      <div class="card-top"><span class="card-icon">⚡</span><span class="badge live">ML</span></div>
+      <h3>Electricity Price Forecasting</h3>
+      <p class="one">24-hour day-ahead German power-price forecaster with proper time-series evaluation and an MLOps-style serving layer.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">MLflow</span><span class="tag">FastAPI</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Builds leakage-free lag, rolling &amp; calendar features from SMARD market data.</li>
+          <li><span class="si">2</span> Compares a seasonal-naive baseline vs. linear vs. gradient boosting on a chronological split.</li>
+          <li><span class="si">3</span> Tracks experiments with MLflow; serves forecasts through a FastAPI endpoint.</li>
+        </ol>
+        <h4>Results</h4>
+        <div class="metrics"><div class="metric"><b>Beats</b><span>naive baseline</span></div><div class="metric"><b>MAE/RMSE</b><span>reported</span></div><div class="metric"><b>Tested</b><span>pytest + CI</span></div></div>
+      </div></div>
+    </article>
+
+    <article class="card tilt reveal" data-cat="genai ml">
+      <div class="card-top"><span class="card-icon">🤖</span><span class="badge live">Gen AI</span></div>
+      <h3>BürgerGPT — Bureaucracy Assistant</h3>
+      <p class="one">A bilingual RAG assistant for German public services that answers in plain language and cites the official source.</p>
+      <div class="tags"><span class="tag">RAG</span><span class="tag">Embeddings</span><span class="tag">FastAPI</span><span class="tag">Next.js</span><span class="tag">LLM</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Curated official docs are chunked and embedded (semantic search), with a TF-IDF fallback.</li>
+          <li><span class="si">2</span> Retrieved passages ground an LLM (OpenAI/Gemini) — answers only from sources, always cited.</li>
+          <li><span class="si">3</span> FastAPI backend + Next.js chat UI; runs fully offline with a query-specific extractive mode.</li>
+        </ol>
+        <h4>Results</h4>
+        <div class="metrics"><div class="metric"><b>0-key</b><span>offline demo</span></div><div class="metric"><b>Cited</b><span>no hallucination</span></div><div class="metric"><b>Bilingual</b><span>EN / DE</span></div></div>
+      </div></div>
+    </article>
+
+    <article class="card tilt reveal" data-cat="ml analytics">
+      <div class="card-top"><span class="card-icon">🌱</span><span class="badge live">ML · Geo</span></div>
+      <h3>Berlin Carbon Analysis</h3>
+      <p class="one">A geospatial data platform supporting Berlin's climate goals — CO₂ footprints, heat-zone clustering and carbon-sequestration modelling.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">GeoPandas</span><span class="tag">Folium</span><span class="tag">scikit-learn</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Cleans &amp; joins geodata into choropleth maps of CO₂ footprints and sealed surfaces.</li>
+          <li><span class="si">2</span> K-Means clusters canopy vs. emissions to find high-priority urban heat zones.</li>
+          <li><span class="si">3</span> A Random Forest simulates long-term carbon sequestration from botanical features.</li>
+        </ol>
+        <h4>Stack</h4><div class="metrics"><div class="metric"><b>K-Means</b><span>clustering</span></div><div class="metric"><b>Random Forest</b><span>regression</span></div><div class="metric"><b>GeoPandas</b><span>spatial</span></div></div>
+      </div></div>
+    </article>
+
+    <article class="card tilt reveal" data-cat="ml">
+      <div class="card-top"><span class="card-icon">👕</span><span class="badge live">Deep Learning</span></div>
+      <h3>Computer Vision Fashion Classifier</h3>
+      <p class="one">An end-to-end CV pipeline in PyTorch with transfer learning and reproducible experimentation.</p>
+      <div class="tags"><span class="tag">PyTorch</span><span class="tag">Transfer Learning</span><span class="tag">CV</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Automated preprocessing, validation and evaluation workflows.</li>
+          <li><span class="si">2</span> Transfer-learning models fine-tuned and compared systematically.</li>
+          <li><span class="si">3</span> Reproducible experiment pipelines for consistent model comparison.</li>
+        </ol>
+      </div></div>
+    </article>
+
+    <article class="card tilt reveal" data-cat="analytics bi">
+      <div class="card-top"><span class="card-icon">🔌</span><span class="badge live">Analytics</span></div>
+      <h3>EV Charging Analytics</h3>
+      <p class="one">An interactive Streamlit platform identifying underserved EV-charging regions for infrastructure planning.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">Pandas</span><span class="tag">Geo-analytics</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Cleans &amp; integrates multiple datasets, with validation and EDA.</li>
+          <li><span class="si">2</span> Dashboards and maps surface geographic &amp; operational gaps.</li>
+          <li><span class="si">3</span> Generates actionable recommendations for charger placement.</li>
+        </ol>
+      </div></div>
+    </article>
+
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap reveal">
+  <h2>Let's build something.</h2>
+  <p>Open to data science, ML, BI and analytics roles in Berlin and remote. Happy to talk about an interesting problem.</p>
+  <div class="cta-row" style="justify-content:center">
+    <a href="mailto:hemantdaroch@gmail.com" class="btn btn-primary">✉ hemantdaroch@gmail.com</a>
+    <a href="https://linkedin.com/in/hemant578" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+    <a href="https://github.com/Hemantss578" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-links"><a href="mailto:hemantdaroch@gmail.com">Email</a><a href="https://linkedin.com/in/hemant578" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Hemantss578" target="_blank" rel="noopener">GitHub</a></div>
+  <div>© <span id="year"></span> Hemant · Built in Berlin 🐻</div>
+</div></footer>
+
+<script>
+  const nav=document.getElementById('nav');
+  const prog=document.getElementById('progress');
+  addEventListener('scroll',()=>{
+    nav.classList.toggle('scrolled',scrollY>10);
+    const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  });
+  // reveal
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%5*55)+'ms';io.observe(el)});
+  // counters
+  let countersRun=false;
+  function runCounters(){
+    if(countersRun)return;countersRun=true;
+    document.querySelectorAll('[data-count]').forEach(el=>{
+      const t=parseFloat(el.dataset.count),suf=el.dataset.suffix||'';let n=0;const dec=t%1!==0;const step=t/35;
+      const tick=()=>{n+=step;if(n<t){el.textContent=(dec?n.toFixed(2):Math.round(n))+suf;requestAnimationFrame(tick)}else el.textContent=(dec?t.toFixed(2):t)+suf};tick();
+    });
+  }
+  const cio=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){runCounters();cio.disconnect()}}),{threshold:.4});
+  const firstStat=document.querySelector('.stats');firstStat&&cio.observe(firstStat);
+  // rotating role
+  const words=['machine-learning systems','BI dashboards','data pipelines','LLM-powered apps','predictive models'];let wi=0;
+  const rot=document.querySelector('.rot');
+  rot&&(rot.style.transition='opacity .25s');
+  setInterval(()=>{if(!rot)return;wi=(wi+1)%words.length;rot.style.opacity=0;setTimeout(()=>{rot.textContent=words[wi];rot.style.opacity=1},250)},2600);
+  // nav active
+  const secs=[...document.querySelectorAll('section[id]')];
+  const links=[...document.querySelectorAll('.nav-links a')];
+  addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(scrollY>=s.offsetTop-130)cur=s.id});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur))});
+  // process strip jump
+  document.querySelectorAll('.step').forEach(s=>s.addEventListener('click',()=>{const el=document.getElementById(s.dataset.go);el&&el.scrollIntoView({behavior:'smooth'})}));
+  // project filter
+  document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');
+    const f=t.dataset.f;document.querySelectorAll('.card').forEach(c=>{c.classList.toggle('hide',!(f==='all'||c.dataset.cat.includes(f)))});
+  });
+  // how-it-works expand
+  document.querySelectorAll('.how-btn').forEach(b=>b.onclick=()=>{
+    const how=b.closest('.card').querySelector('.how');b.classList.toggle('open');
+    how.style.maxHeight=how.style.maxHeight?'' :how.scrollHeight+40+'px';
+  });
+  // subtle tilt
+  const mq=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!mq.matches){document.querySelectorAll('.tilt').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-4px) perspective(900px) rotateY(${x*3}deg) rotateX(${-y*3}deg)`});
+    c.addEventListener('pointerleave',()=>c.style.transform='');
+  });}
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
