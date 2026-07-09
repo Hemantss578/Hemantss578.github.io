@@ -189,7 +189,7 @@
       <a href="https://github.com/Hemantss578" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
     <div class="stats reveal">
-      <div class="stat"><div class="n grad-text" data-count="6">0</div><div class="l">Projects</div></div>
+      <div class="stat"><div class="n grad-text" data-count="8">0</div><div class="l">Projects</div></div>
       <div class="stat"><div class="n grad-text" data-count="1.5" data-suffix="+ yrs">0</div><div class="l">Eng. at Siemens</div></div>
       <div class="stat"><div class="n grad-text" data-count="9.52" data-suffix="/10">0</div><div class="l">B.E. grade</div></div>
     </div>
@@ -271,7 +271,7 @@
 
 <section id="projects" class="alt"><div class="wrap">
   <div class="sec-head reveal"><h2><span class="sec-n">04</span> Projects</h2></div>
-  <p class="lead reveal">Six end-to-end projects across ML, BI, generative AI and analytics. Click <strong>"How it works"</strong> on any card for the approach, tech and results.</p>
+  <p class="lead reveal">Eight end-to-end projects across BI, ML, generative AI and analytics. Click <strong>"How it works"</strong> on any card for the approach, tech and results.</p>
   <div class="tabs reveal">
     <button class="tab on" data-f="all">All</button>
     <button class="tab" data-f="ml">ML</button>
@@ -280,6 +280,51 @@
     <button class="tab" data-f="analytics">Analytics</button>
   </div>
   <div class="proj-grid">
+
+    <article class="card tilt reveal" data-cat="bi analytics">
+      <div class="card-top"><span class="card-icon">📊</span><span class="badge flag">BI · SQL</span></div>
+      <h3>IT Service BI &amp; Data Warehouse</h3>
+      <p class="one">An end-to-end BI reporting platform on IT service-desk data: a SQL star-schema warehouse, an automated data-quality layer, and an interactive SLA dashboard for management.</p>
+      <div class="tags"><span class="tag">SQL</span><span class="tag">DuckDB</span><span class="tag">Star schema</span><span class="tag">Power BI / Qlik</span><span class="tag">Data QA</span><span class="tag">Python</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578/berlin-it-bi-reporting" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>The idea</h4><p class="one">Turn raw IT support tickets into trustworthy management reporting: SLA performance, team scorecards and data you can rely on.</p>
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Models tickets into a Kimball <strong>star schema</strong> (fact + date / team / priority / service dimensions) in a DuckDB SQL warehouse.</li>
+          <li><span class="si">2</span> A staging layer flags &amp; quarantines bad rows; a validation suite runs integrity + <strong>plausibility checks</strong> and reconciles <em>raw = facts + rejects</em>.</li>
+          <li><span class="si">3</span> Reporting marts feed an interactive dashboard — SLA % vs 90% target, team scorecards, and a data-quality view.</li>
+        </ol>
+        <h4>Results</h4>
+        <div class="metrics"><div class="metric"><b>SLA %</b><span>core KPI + trend</span></div><div class="metric"><b>QA-gated</b><span>checks in CI</span></div><div class="metric"><b>Qlik / Power BI</b><span>ready model</span></div></div>
+      </div></div>
+    </article>
+
+    <article class="card tilt reveal" data-cat="genai ml analytics">
+      <div class="card-top"><span class="card-icon">💬</span><span class="badge live">Gen AI · LLM</span></div>
+      <h3>Chat with your Data — Text-to-SQL Agent</h3>
+      <p class="one">An LLM agent that turns plain-English questions into safe, read-only SQL over your own data — with a self-correction loop and an execution-accuracy evaluation harness.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">LLM</span><span class="tag">Gemini / OpenAI</span><span class="tag">DuckDB</span><span class="tag">FastAPI</span><span class="tag">Evaluation</span></div>
+      <div class="card-actions">
+        <button class="how-btn"><span class="chev">▸</span> How it works</button>
+        <a href="https://github.com/Hemantss578/text2sql-agent" target="_blank" rel="noopener">Code →</a>
+      </div>
+      <div class="how"><div class="how-in">
+        <h4>The idea</h4><p class="one">Let anyone query a database in plain English — safely — without knowing SQL, and prove it actually works with numbers.</p>
+        <h4>How it works</h4>
+        <ol class="steps">
+          <li><span class="si">1</span> Introspects the live database schema and grounds the LLM (OpenAI / Gemini / local Ollama, with an offline fallback).</li>
+          <li><span class="si">2</span> Generated SQL passes <strong>safety guardrails</strong> (SELECT-only, no writes) and runs on a <strong>read-only</strong> connection.</li>
+          <li><span class="si">3</span> A <strong>self-correction loop</strong> feeds execution errors back to the model to repair the query.</li>
+          <li><span class="si">4</span> An <strong>evaluation harness</strong> scores execution-match accuracy against a gold question set.</li>
+        </ol>
+        <h4>Results</h4>
+        <div class="metrics"><div class="metric"><b>Read-only</b><span>guardrailed</span></div><div class="metric"><b>Self-correcting</b><span>error-repair loop</span></div><div class="metric"><b>Eval-scored</b><span>accuracy metric</span></div></div>
+      </div></div>
+    </article>
 
     <article class="card tilt reveal" data-cat="bi ml analytics">
       <div class="card-top"><span class="card-icon">🚇</span><span class="badge flag">Flagship</span></div>
